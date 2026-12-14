@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Remidi PKN Kelas 6</title>
+  <style>
+    :root {
+      --bg: #eaf3ff;
+      --card: #ffffff;
+      --border: #bfdbfe;
+      --border-strong: #93c5fd;
+      --text: #0f294a;
+      --muted: #4b6584;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --flag-red: #dc2626;
+      --flag-red-dark: #b91c1c;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --error: #dc2626;
+      --error-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --radius: 18px;
+      --shadow: 0 4px 16px rgba(29, 78, 216, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 88% 88%, rgba(220, 38, 38, 0.12) 0%, transparent 42%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg opacity='0.18'%3E%3Cg transform='translate(18 18) rotate(-8)'%3E%3Crect x='0' y='0' width='2.5' height='32' rx='1' fill='%231e3a8a'/%3E%3Cpath d='M2.5 2 Q14 -2 25 2 Q32 4 38 1 L38 11 Q32 14 25 12 Q14 8 2.5 12 Z' fill='%23dc2626'/%3E%3Cpath d='M2.5 12 Q14 8 25 12 Q32 14 38 11 L38 21 Q32 24 25 22 Q14 18 2.5 22 Z' fill='%23ffffff' stroke='%2393c5fd' stroke-width='0.8'/%3E%3C/g%3E%3Cg transform='translate(72 72) rotate(6) scale(0.85)'%3E%3Crect x='0' y='0' width='2.5' height='32' rx='1' fill='%231e3a8a'/%3E%3Cpath d='M2.5 2 Q14 -2 25 2 Q32 4 38 1 L38 11 Q32 14 25 12 Q14 8 2.5 12 Z' fill='%23dc2626'/%3E%3Cpath d='M2.5 12 Q14 8 25 12 Q32 14 38 11 L38 21 Q32 24 25 22 Q14 18 2.5 22 Z' fill='%23ffffff' stroke='%2393c5fd' stroke-width='0.8'/%3E%3C/g%3E%3Ccircle cx='92' cy='24' r='2.5' fill='%232563eb'/%3E%3Ccircle cx='28' cy='94' r='2.5' fill='%23dc2626'/%3E%3C/g%3E%3C/svg%3E");
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 14px 32px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Pita Bendera Merah Putih di bagian atas kartu */
+    .card-flag::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(to bottom, #dc2626 0%, #dc2626 50%, #ffffff 50%, #ffffff 100%);
+      border-bottom: 1px solid #dbeafe;
+    }
+
+    .card-flag {
+      padding-top: 22px;
+    }
+
+    .flag-ribbon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 16px;
+      user-select: none;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .row-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .badge-neutral {
+      background: #f1f5f9;
+      color: var(--muted);
+      border-color: transparent;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    p { margin: 0; }
+    .muted { color: var(--muted); }
+    .text-sm { font-size: 14px; }
+    .text-xs { font-size: 13px; }
+    .text-center { text-align: center; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 16px;
+      min-height: 48px;
+      border-radius: 13px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+      text-decoration: none;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(29, 78, 216, 0.26);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    }
+
+    .btn-finish {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      border-color: #b91c1c;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    .btn-block { width: 100%; }
+
+    .input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 12px 14px;
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    .input-err { border-color: var(--error); background: #fef2f2; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 15px; }
+      .card-flag { padding-top: 20px; }
+      h1 { font-size: 21px; }
+    }
+
+    .mini-box {
+      background: #f4f9ff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .mode-card {
+      text-align: center;
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .mode-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #dbeafe;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #dc2626 0%, #2563eb 55%, #1d4ed8 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab {
+      flex: 1;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      min-height: 54px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .option-btn:active { transform: scale(0.99); }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .opt-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      background: #dbeafe;
+      color: var(--primary);
+    }
+
+    .option-btn.selected .opt-letter {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+    }
+
+    .box-warn {
+      background: var(--warning-soft);
+      border: 1.5px solid #fcd34d;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .box-err {
+      background: var(--error-soft);
+      border: 1.5px solid #fca5a5;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--error);
+    }
+
+    .box-ok {
+      background: var(--success-soft);
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .map-btn {
+      height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .map-btn.done {
+      background: var(--success-soft);
+      border-color: #86efac;
+      color: var(--success);
+    }
+
+    .map-btn.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .prompt-text {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.5;
+      white-space: pre-line;
+      color: var(--text);
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    .nav-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="container"></div>
+
+  <script>
+    const QUESTIONS = [
+      // BAGIAN A: PILIHAN GANDA (15 Soal)
+      {
+        id: 'A1', section: 'A', number: 1, type: 'mcq',
+        prompt: 'Menurut Pasal 1 Ayat (1) UUD NRI Tahun 1945, bentuk negara Indonesia adalah negara ....',
+        options: [
+          { key: 'a', text: 'serikat yang berbentuk kerajaan' },
+          { key: 'b', text: 'kesatuan yang berbentuk republik' },
+          { key: 'c', text: 'federal yang berbentuk presiden' },
+          { key: 'd', text: 'kepulauan yang berbentuk demokrasi' }
+        ],
+        answer: 'b'
+      },
+      {
+        id: 'A2', section: 'A', number: 2, type: 'mcq',
+        prompt: 'Pemerintah pusat memberikan kewenangan kepada pemerintah daerah untuk mengurus wilayahnya sendiri. Hal ini disebut asas ....',
+        options: [
+          { key: 'a', text: 'gotong royong' },
+          { key: 'b', text: 'musyawarah' },
+          { key: 'c', text: 'desentralisasi' },
+          { key: 'd', text: 'kedaulatan' }
+        ],
+        answer: 'c'
+      },
+      {
+        id: 'A3', section: 'A', number: 3, type: 'mcq',
+        prompt: 'Sebagai negara berbentuk republik, Indonesia dipimpin oleh seorang presiden yang dipilih oleh rakyat melalui ....',
+        options: [
+          { key: 'a', text: 'rapat sekolah' },
+          { key: 'b', text: 'musyawarah keluarga' },
+          { key: 'c', text: 'penunjukan kepala desa' },
+          { key: 'd', text: 'pemilihan umum (pemilu)' }
+        ],
+        answer: 'd'
+      },
+      {
+        id: 'A4', section: 'A', number: 4, type: 'mcq',
+        prompt: 'Tujuan Negara Kesatuan Republik Indonesia tertulis di dalam Pembukaan UUD NRI Tahun 1945 pada ....',
+        options: [
+          { key: 'a', text: 'Alinea I' },
+          { key: 'b', text: 'Alinea II' },
+          { key: 'c', text: 'Alinea III' },
+          { key: 'd', text: 'Alinea IV' }
+        ],
+        answer: 'd'
+      },
+      {
+        id: 'A5', section: 'A', number: 5, type: 'mcq',
+        prompt: 'Berikut ini yang merupakan sikap pelajar untuk menjaga keutuhan NKRI di sekolah adalah ....',
+        options: [
+          { key: 'a', text: 'memilih teman yang satu suku saja' },
+          { key: 'b', text: 'berteman dan bekerja sama tanpa membedakan suku, ras, dan agama' },
+          { key: 'c', text: 'melanggar tata tertib sekolah jika tidak dilihat guru' },
+          { key: 'd', text: 'menolak bermusyawarah saat menyelesaikan masalah' }
+        ],
+        answer: 'b'
+      },
+      {
+        id: 'A6', section: 'A', number: 6, type: 'mcq',
+        prompt: 'Saat ulangan, Budi tidak mau menyontek meskipun ia merasa kesulitan. Sikap jujur Budi berasal dari hati nurani yang sesuai dengan ....',
+        options: [
+          { key: 'a', text: 'norma kesusilaan' },
+          { key: 'b', text: 'norma hukum' },
+          { key: 'c', text: 'norma agama' },
+          { key: 'd', text: 'norma kesopanan' }
+        ],
+        answer: 'a'
+      },
+      {
+        id: 'A7', section: 'A', number: 7, type: 'mcq',
+        prompt: 'Sanksi yang biasanya diterima seseorang jika melanggar norma kesopanan adalah ....',
+        options: [
+          { key: 'a', text: 'hukuman penjara' },
+          { key: 'b', text: 'denda uang dari polisi' },
+          { key: 'c', text: 'teguran, celaan, atau dikucilkan masyarakat' },
+          { key: 'd', text: 'tidak boleh ikut pemilu' }
+        ],
+        answer: 'c'
+      },
+      {
+        id: 'A8', section: 'A', number: 8, type: 'mcq',
+        prompt: 'Contoh perilaku mematuhi norma hukum dalam kehidupan sehari-hari adalah ....',
+        options: [
+          { key: 'a', text: 'mengucapkan salam saat bertemu guru' },
+          { key: 'b', text: 'memakai helm saat berkendara dan mematuhi rambu lalu lintas' },
+          { key: 'c', text: 'membantu teman yang sedang kesusahan' },
+          { key: 'd', text: 'berdoa sebelum makan' }
+        ],
+        answer: 'b'
+      },
+      {
+        id: 'A9', section: 'A', number: 9, type: 'mcq',
+        prompt: 'Segala sesuatu yang harus kita kerjakan atau patuhi dengan penuh tanggung jawab disebut ....',
+        options: [
+          { key: 'a', text: 'hak' },
+          { key: 'b', text: 'norma' },
+          { key: 'c', text: 'aturan' },
+          { key: 'd', text: 'kewajiban' }
+        ],
+        answer: 'd'
+      },
+      {
+        id: 'A10', section: 'A', number: 10, type: 'mcq',
+        prompt: 'Berikut ini yang termasuk hak anak di rumah adalah ....',
+        options: [
+          { key: 'a', text: 'menyapu halaman rumah' },
+          { key: 'b', text: 'mengerjakan PR tepat waktu' },
+          { key: 'c', text: 'mendapatkan kasih sayang dan perhatian orang tua' },
+          { key: 'd', text: 'mendengarkan nasihat orang tua' }
+        ],
+        answer: 'c'
+      },
+      {
+        id: 'A11', section: 'A', number: 11, type: 'mcq',
+        prompt: 'Contoh kewajiban siswa di sekolah adalah ....',
+        options: [
+          { key: 'a', text: 'memakai seragam rapi dan menjaga kebersihan kelas' },
+          { key: 'b', text: 'mendapatkan bimbingan belajar dari guru' },
+          { key: 'c', text: 'meminjam buku di perpustakaan sekolah' },
+          { key: 'd', text: 'mendapat perlakuan yang adil dari guru' }
+        ],
+        answer: 'a'
+      },
+      {
+        id: 'A12', section: 'A', number: 12, type: 'mcq',
+        prompt: 'Salah satu kewajiban kita sebagai warga negara Indonesia adalah ....',
+        options: [
+          { key: 'a', text: 'mendapat perlindungan hukum' },
+          { key: 'b', text: 'membayar pajak dan menaati hukum yang berlaku' },
+          { key: 'c', text: 'memperoleh pendidikan yang layak' },
+          { key: 'd', text: 'mendapatkan tempat tinggal yang layak' }
+        ],
+        answer: 'b'
+      },
+      {
+        id: 'A13', section: 'A', number: 13, type: 'mcq',
+        prompt: 'Semboyan Bhinneka Tunggal Ika yang tertulis pada lambang Garuda Pancasila memiliki arti ....',
+        options: [
+          { key: 'a', text: 'bersatu kita teguh, bercerai kita runtuh' },
+          { key: 'b', text: 'berbeda-beda, tetapi tetap satu' },
+          { key: 'c', text: 'satu nusa, satu bangsa, satu bahasa' },
+          { key: 'd', text: 'bersama-sama membangun negeri' }
+        ],
+        answer: 'b'
+      },
+      {
+        id: 'A14', section: 'A', number: 14, type: 'mcq',
+        prompt: 'Ketika umat agama lain sedang melaksanakan ibadah, sikap kita yang tepat adalah ....',
+        options: [
+          { key: 'a', text: 'membuat keributan di dekat tempat ibadah' },
+          { key: 'b', text: 'bermain petasan di halaman mereka' },
+          { key: 'c', text: 'ikut campur dalam tata cara ibadah mereka' },
+          { key: 'd', text: 'menjaga ketertiban dan ketenangan' }
+        ],
+        answer: 'd'
+      },
+      {
+        id: 'A15', section: 'A', number: 15, type: 'mcq',
+        prompt: 'Saat berbicara di tempat umum dengan teman yang berbeda daerah, sebaiknya kita menggunakan ....',
+        options: [
+          { key: 'a', text: 'bahasa asing' },
+          { key: 'b', text: 'bahasa daerah sendiri saja' },
+          { key: 'c', text: 'bahasa Indonesia' },
+          { key: 'd', text: 'bahasa isyarat' }
+        ],
+        answer: 'c'
+      },
+
+      // BAGIAN B: ISIAN SINGKAT (10 Soal)
+      {
+        id: 'B1', section: 'B', number: 1, type: 'fill',
+        prompt: 'Bentuk pemerintahan negara Indonesia adalah ....',
+        accepted: ['republik', 'negara republik']
+      },
+      {
+        id: 'B2', section: 'B', number: 2, type: 'fill',
+        prompt: 'Sebagai pelajar, saat ada masalah di kelas, sebaiknya kita menyelesaikannya dengan cara ....',
+        accepted: ['musyawarah', 'bermusyawarah', 'musyawarah mufakat', 'diskusi', 'berdiskusi']
+      },
+      {
+        id: 'B3', section: 'B', number: 3, type: 'fill',
+        prompt: 'Aturan atau pedoman yang mengatur perilaku manusia agar tercipta ketertiban dan kerukunan disebut ....',
+        accepted: ['norma', 'peraturan', 'aturan']
+      },
+      {
+        id: 'B4', section: 'B', number: 4, type: 'fill',
+        prompt: 'Norma yang bersumber dari ajaran Tuhan Yang Maha Esa dan kitab suci adalah norma ....',
+        accepted: ['agama', 'norma agama']
+      },
+      {
+        id: 'B5', section: 'B', number: 5, type: 'fill',
+        prompt: 'Rasa bersalah, malu, gelisah, atau menyesal merupakan sanksi jika seseorang melanggar norma ....',
+        accepted: ['kesusilaan', 'norma kesusilaan', 'susila']
+      },
+      {
+        id: 'B6', section: 'B', number: 6, type: 'fill',
+        prompt: 'Mengucapkan salam saat bertemu guru atau orang tua merupakan contoh penerapan norma ....',
+        accepted: ['kesopanan', 'norma kesopanan', 'sopan santun']
+      },
+      {
+        id: 'B7', section: 'B', number: 7, type: 'fill',
+        prompt: 'Norma yang memiliki sanksi paling tegas dan mengikat, seperti denda atau kurungan penjara, adalah norma ....',
+        accepted: ['hukum', 'norma hukum']
+      },
+      {
+        id: 'B8', section: 'B', number: 8, type: 'fill',
+        prompt: 'Segala sesuatu yang berhak kita terima atau dapatkan disebut ....',
+        accepted: ['hak']
+      },
+      {
+        id: 'B9', section: 'B', number: 9, type: 'fill',
+        prompt: 'Meminjam buku di perpustakaan dan mendapatkan bimbingan dari guru adalah contoh .... siswa di sekolah.',
+        accepted: ['hak', 'hak siswa']
+      },
+      {
+        id: 'B10', section: 'B', number: 10, type: 'fill',
+        prompt: 'Merapikan tempat tidur dan membantu menyapu rumah adalah contoh .... anak di rumah.',
+        accepted: ['kewajiban', 'kewajiban anak']
+      }
+    ];
+
+    const SECTION_INFO = {
+      A: { title: 'Bagian A · Pilihan Ganda', icon: '🇮🇩' },
+      B: { title: 'Bagian B · Isian Singkat', icon: '✏️' }
+    };
+
+    const STORAGE_KEY = 'remidi_pkn_k6_v1';
+    const TEACHER_WA_NUMBER = '6285290737070';
+
+    let state = {
+      screen: 'welcome',
+      studentName: '',
+      studentClass: '',
+      formError: '',
+      currentIndex: 0,
+      answers: {},
+      showMap: false,
+      showFinishModal: false
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = Object.assign({}, state, JSON.parse(saved));
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .trim()
+        .replace(/[.,!?;:'"()]/g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    function isFillCorrect(q, userVal) {
+      const norm = normalizeText(userVal);
+      if (!norm) return false;
+      return q.accepted.some(acc => normalizeText(acc) === norm);
+    }
+
+    function isAnswered(q) {
+      const v = state.answers[q.id];
+      return v !== undefined && String(v).trim().length > 0;
+    }
+
+    function countAnswered() {
+      return QUESTIONS.filter(isAnswered).length;
+    }
+
+    function computeScores() {
+      const mcqQs = QUESTIONS.filter(q => q.type === 'mcq');
+      const fillQs = QUESTIONS.filter(q => q.type === 'fill');
+
+      let mcqCorrect = 0;
+      mcqQs.forEach(q => { if (state.answers[q.id] === q.answer) mcqCorrect++; });
+
+      let fillCorrect = 0;
+      fillQs.forEach(q => { if (isFillCorrect(q, state.answers[q.id])) fillCorrect++; });
+
+      const total = mcqQs.length + fillQs.length; // 25
+      const totalCorrect = mcqCorrect + fillCorrect;
+      const score = Math.round((totalCorrect / total) * 100);
+
+      return {
+        mcqCorrect, mcqTotal: mcqQs.length,
+        fillCorrect, fillTotal: fillQs.length,
+        totalCorrect, total, score
+      };
+    }
+
+    function buildWrongDetail() {
+      const wrongList = [];
+      QUESTIONS.forEach(q => {
+        if (q.type === 'mcq') {
+          const u = state.answers[q.id] || '-';
+          if (u !== q.answer) wrongList.push(`A${q.number}(${u})`);
+        } else if (q.type === 'fill') {
+          const u = (state.answers[q.id] || '-').trim();
+          if (!isFillCorrect(q, u)) wrongList.push(`B${q.number}(${u || '-'})`);
+        }
+      });
+      return wrongList.length ? wrongList.join(', ') : 'Tidak ada (Semua benar!)';
+    }
+
+    function buildWhatsAppUrl() {
+      const s = computeScores();
+      const nama = state.studentName || 'Siswa Kelas 6';
+      const kelas = state.studentClass || '-';
+      let msg = `*HASIL REMIDI PKN KELAS 6*\n`;
+      msg += `Nama  : ${nama}\n`;
+      msg += `Kelas : ${kelas}\n\n`;
+      msg += `• Bagian A (Pilihan Ganda): ${s.mcqCorrect}/${s.mcqTotal} benar\n`;
+      msg += `• Bagian B (Isian Singkat): ${s.fillCorrect}/${s.fillTotal} benar\n`;
+      msg += `• *Nilai Akhir: ${s.score} / 100*\n`;
+      msg += `• Detail Salah: ${buildWrongDetail()}`;
+      return `https://wa.me/${TEACHER_WA_NUMBER}?text=` + encodeURIComponent(msg);
+    }
+
+    // ---------------- RENDER: WELCOME ----------------
+    function renderWelcome() {
+      const answeredCount = countAnswered();
+      const hasProgress = answeredCount > 0;
+
+      return `
+        <div class="stack fade-in">
+          <div class="card card-flag text-center stack">
+            <div class="flag-ribbon">🇮🇩 ★ 🇮🇩 ★ 🇮🇩</div>
+            <div><span class="badge">🇮🇩 PKN · Kelas 6 SD</span></div>
+            <h1>Remidi Online PKN</h1>
+            <p class="muted text-sm">
+              Kerjakan seluruh soal dengan teliti dan jujur. Setelah selesai, kirim hasil remidimu langsung ke WhatsApp Ibu Guru.
+            </p>
+            <div class="grid-2" style="text-align:left; margin-top:4px;">
+              <div class="mini-box">
+                <div style="font-weight:800; font-size:14px;">🇮🇩 Bagian A</div>
+                <div class="muted text-xs">15 Soal Pilihan Ganda</div>
+              </div>
+              <div class="mini-box">
+                <div style="font-weight:800; font-size:14px;">✏️ Bagian B</div>
+                <div class="muted text-xs">10 Soal Isian Singkat</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card stack">
+            <div class="stack" style="gap:6px;">
+              <label for="nameInput" style="font-weight:700; font-size:14px;">
+                Nama Lengkap Siswa <span style="color:var(--error);">*</span>
+              </label>
+              <input
+                id="nameInput"
+                class="input ${state.formError && !state.studentName ? 'input-err' : ''}"
+                type="text"
+                placeholder="Tulis nama lengkapmu di sini..."
+                value="${escapeHtml(state.studentName)}"
+                oninput="state.studentName = this.value;"
+              />
+            </div>
+
+            <div class="stack" style="gap:8px;">
+              <div style="font-weight:700; font-size:14px;">
+                Pilih Kelas <span style="color:var(--error);">*</span>
+              </div>
+              <div class="nav-bar">
+                <button
+                  type="button"
+                  onclick="selectClass('6A')"
+                  class="mode-card ${state.studentClass === '6A' ? 'active' : ''}"
+                >
+                  🏫 Kelas 6A ${state.studentClass === '6A' ? '✓' : ''}
+                </button>
+                <button
+                  type="button"
+                  onclick="selectClass('6B')"
+                  class="mode-card ${state.studentClass === '6B' ? 'active' : ''}"
+                >
+                  🏫 Kelas 6B ${state.studentClass === '6B' ? '✓' : ''}
+                </button>
+              </div>
+            </div>
+
+            ${state.formError ? `<div class="box-err text-xs" style="font-weight:700;">⚠️ ${escapeHtml(state.formError)}</div>` : ''}
+
+            <div class="stack" style="gap:8px; margin-top:4px;">
+              <button type="button" onclick="startQuiz()" class="btn btn-primary btn-block">
+                ${hasProgress ? `Lanjutkan Remidi (${answeredCount}/${QUESTIONS.length}) 🚀` : 'Mulai Remidi Sekarang 🚀'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------- RENDER: QUIZ (MODE UJIAN) ----------------
+    function renderQuiz() {
+      const q = QUESTIONS[state.currentIndex];
+      const sec = SECTION_INFO[q.section];
+      const answeredCount = countAnswered();
+      const progressPct = Math.round((answeredCount / QUESTIONS.length) * 100);
+      const currentVal = state.answers[q.id] || '';
+
+      const sectionStarts = { A: 0, B: 15 };
+      const sectionTabs = ['A', 'B'].map(s => {
+        const secQs = QUESTIONS.filter(x => x.section === s);
+        const secDone = secQs.filter(isAnswered).length;
+        return `
+          <button type="button" onclick="goToQuestion(${sectionStarts[s]})" class="tab ${q.section === s ? 'active' : ''}">
+            ${SECTION_INFO[s].icon} Bag. ${s} (${secDone}/${secQs.length})
+          </button>
+        `;
+      }).join('');
+
+      let bodyHtml = '';
+
+      if (q.type === 'mcq') {
+        bodyHtml = `<div class="stack" style="gap:10px; margin-top:12px;">` +
+          q.options.map(opt => {
+            const selected = currentVal === opt.key;
+            return `
+              <button type="button" onclick="selectMcq('${q.id}','${opt.key}')" class="option-btn ${selected ? 'selected' : ''}">
+                <span class="opt-letter">${opt.key}</span>
+                <span>${escapeHtml(opt.text)}</span>
+              </button>
+            `;
+          }).join('') + `</div>`;
+      } else {
+        bodyHtml = `
+          <div class="stack" style="gap:8px; margin-top:12px;">
+            <label for="fillInput" class="text-xs muted" style="font-weight:700;">
+              Ketik jawaban singkatmu pada kotak di bawah ini:
+            </label>
+            <input
+              id="fillInput"
+              type="text"
+              class="input"
+              value="${escapeHtml(currentVal)}"
+              placeholder="Tulis jawabanmu di sini..."
+              oninput="updateTextAnswer('${q.id}', this.value)"
+            />
+          </div>
+        `;
+      }
+
+      const mapHtml = state.showMap ? `
+        <div class="card stack fade-in">
+          <div class="row-between">
+            <strong class="text-sm">🗺️ Peta Soal (Tap nomor untuk lompat)</strong>
+            <button type="button" onclick="toggleMap()" class="btn btn-sm">Tutup ✕</button>
+          </div>
+          ${['A', 'B'].map(s => {
+            const items = QUESTIONS.map((item, idx) => ({ item, idx })).filter(x => x.item.section === s);
+            return `
+              <div class="stack" style="gap:6px;">
+                <div class="text-xs muted" style="font-weight:700;">${SECTION_INFO[s].title}</div>
+                <div class="map-grid">
+                  ${items.map(({ item, idx }) => {
+                    const cls = idx === state.currentIndex ? 'current' : isAnswered(item) ? 'done' : '';
+                    return `<button type="button" onclick="goToQuestion(${idx}); toggleMap();" class="map-btn ${cls}">${item.number}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : '';
+
+      const isFirst = state.currentIndex === 0;
+      const isLast = state.currentIndex === QUESTIONS.length - 1;
+
+      return `
+        <div class="stack">
+          <!-- Top Bar -->
+          <div class="card stack" style="gap:10px; padding:14px;">
+            <div class="row-between">
+              <div class="row" style="gap:8px;">
+                <strong class="text-sm">👤 ${escapeHtml(state.studentName || 'Siswa')} · Kelas ${escapeHtml(state.studentClass || '')}</strong>
+              </div>
+              <div class="row" style="gap:6px;">
+                <button type="button" onclick="toggleMap()" class="btn btn-sm">🗺️ ${answeredCount}/${QUESTIONS.length}</button>
+                <button type="button" onclick="confirmFinish()" class="btn btn-sm btn-finish">Selesai ✓</button>
+              </div>
+            </div>
+
+            <div class="stack" style="gap:4px;">
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${progressPct}%"></div>
+              </div>
+              <div class="row-between text-xs muted">
+                <span>Soal ${state.currentIndex + 1} dari ${QUESTIONS.length}</span>
+                <span>${answeredCount} terjawab (${progressPct}%)</span>
+              </div>
+            </div>
+
+            <div class="tabs">${sectionTabs}</div>
+          </div>
+
+          ${mapHtml}
+
+          <!-- Question Card -->
+          <div class="card card-flag fade-in">
+            <div class="row-between" style="margin-bottom:10px;">
+              <span class="badge">${sec.icon} ${sec.title}</span>
+              <span class="badge badge-neutral">No. ${q.number}</span>
+            </div>
+            <div class="divider"></div>
+            <div class="prompt-text" style="margin-top:12px;">${escapeHtml(q.prompt)}</div>
+            ${bodyHtml}
+          </div>
+
+          ${state.showFinishModal ? `
+            <div class="card box-warn stack text-center fade-in">
+              <div style="font-weight:800; font-size:16px;">🤔 Yakin ingin menyelesaikan remidi?</div>
+              <p class="text-sm">
+                ${QUESTIONS.length - answeredCount > 0
+                  ? `Masih ada <strong>${QUESTIONS.length - answeredCount} soal</strong> yang belum dijawab. `
+                  : ''}
+                Setelah selesai, jawaban <strong>tidak dapat diubah lagi</strong>.
+              </p>
+              <div class="nav-bar">
+                <button type="button" onclick="closeFinishModal()" class="btn">Cek Lagi</button>
+                <button type="button" onclick="finishNow()" class="btn btn-finish">Ya, Selesai ✓</button>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Bottom Navigation -->
+          <div class="nav-bar">
+            <button type="button" onclick="prevQuestion()" ${isFirst ? 'disabled' : ''} class="btn">
+              ⬅️ Sebelumnya
+            </button>
+            ${isLast ? `
+              <button type="button" onclick="confirmFinish()" class="btn btn-finish">
+                Selesai Remidi ✓
+              </button>
+            ` : `
+              <button type="button" onclick="nextQuestion()" class="btn btn-primary">
+                Selanjutnya ➡️
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------- RENDER: FINISH SCREEN (LOCKED, DIRECT WHATSAPP) ----------------
+    function renderResults() {
+      const answeredCount = countAnswered();
+      return `
+        <div class="stack fade-in">
+          <div class="card card-flag text-center stack">
+            <div class="flag-ribbon">🇮🇩 ★ 🇮🇩 ★ 🇮🇩</div>
+            <div style="font-size:44px; line-height:1;">🏅</div>
+            <h1>Remidi Selesai!</h1>
+            <p class="text-sm muted">
+              Terima kasih, <strong>${escapeHtml(state.studentName)}</strong> (<strong>Kelas ${escapeHtml(state.studentClass)}</strong>).<br />
+              Kamu telah menjawab <strong>${answeredCount} dari ${QUESTIONS.length} soal</strong> dan jawabanmu sudah dikunci.
+            </p>
+            <div class="box-ok text-sm">
+              Klik tombol hijau di bawah ini untuk langsung mengirim hasil remidimu ke WhatsApp Ibu Guru!
+            </div>
+            <div class="stack" style="gap:10px; margin-top:4px;">
+              <a
+                href="${buildWhatsAppUrl()}"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-block"
+                style="background:#16a34a; border-color:#16a34a; color:#ffffff; box-shadow:0 3px 10px rgba(22,163,74,0.25);"
+              >
+                📲 Kirim Hasil ke WhatsApp Ibu Guru
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---------------- ACTIONS ----------------
+    function selectClass(cls) {
+      const el = document.getElementById('nameInput');
+      if (el) state.studentName = el.value;
+      state.studentClass = cls;
+      state.formError = '';
+      saveState(); render();
+    }
+
+    function startQuiz() {
+      const el = document.getElementById('nameInput');
+      if (el) state.studentName = el.value.trim();
+      if (!state.studentName && !state.studentClass) {
+        state.formError = 'Tolong isi Nama Lengkap dan pilih Kelas (6A atau 6B) terlebih dahulu ya!';
+        render(); return;
+      }
+      if (!state.studentName) {
+        state.formError = 'Tolong isi Nama Lengkap terlebih dahulu ya!';
+        render(); return;
+      }
+      if (!state.studentClass) {
+        state.formError = 'Tolong pilih Kelas 6A atau 6B terlebih dahulu ya!';
+        render(); return;
+      }
+      state.formError = '';
+      state.screen = 'quiz';
+      saveState(); render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectMcq(qid, key) {
+      state.answers[qid] = key;
+      saveState(); render();
+    }
+
+    function updateTextAnswer(qid, val) {
+      state.answers[qid] = val;
+      saveState();
+    }
+
+    function toggleMap() { state.showMap = !state.showMap; render(); }
+
+    function goToQuestion(idx) {
+      state.currentIndex = Math.max(0, Math.min(QUESTIONS.length - 1, idx));
+      state.showFinishModal = false;
+      saveState(); render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevQuestion() { if (state.currentIndex > 0) goToQuestion(state.currentIndex - 1); }
+    function nextQuestion() { if (state.currentIndex < QUESTIONS.length - 1) goToQuestion(state.currentIndex + 1); }
+
+    function confirmFinish() {
+      state.showFinishModal = true;
+      render();
+    }
+
+    function closeFinishModal() { state.showFinishModal = false; render(); }
+
+    function finishNow() {
+      state.showFinishModal = false;
+      state.showMap = false;
+      state.screen = 'results';
+      saveState(); render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      if (state.screen === 'welcome') app.innerHTML = renderWelcome();
+      else if (state.screen === 'quiz') app.innerHTML = renderQuiz();
+      else app.innerHTML = renderResults();
+    }
+
+    loadState();
+    render();
+  </script>
+</body>
+</html>
